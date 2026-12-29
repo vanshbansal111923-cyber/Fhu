@@ -1,0 +1,81 @@
+name: Render Sue vs Doom 3D (gchar Stick-Bean Style)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: What to render
+        type: choice
+        default: qa_sheet_only
+        options:
+          - qa_sheet_only
+          - full_video
+
+jobs:
+  qa:
+    if: inputs.mode == 'qa_sheet_only'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - run: node scripts/qa_stills.mjs
+      - run: pip install pillow && python3 scripts/make_sheet.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qa-sheet
+          path: out/qa-contact-sheet.png
+
+  chunk:
+    if: inputs.mode == 'full_video'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: Render part ${{ matrix.part }}
+        run: |
+          TOTAL=$(node -p "const s=require('./src/data/sync.json');Math.round(s.durationSeconds*s.fps)")
+          SIZE=$(( (TOTAL + 5) / 6 ))
+          FIRST=$(( ${{ matrix.part }} * SIZE ))
+          LAST=$(( FIRST + SIZE - 1 ))
+          if [ $LAST -ge $TOTAL ]; then LAST=$(( TOTAL - 1 )); fi
+          npx remotion render src/index.ts SueVsDoomGchar3D out/part${{ matrix.part }}.mp4 \
+            --frames=$FIRST-$LAST --muted --gl=swangle --codec=h264 \
+            --pixel-format=yuv420p --crf=17 --concurrency=2 --timeout=180000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: out/part${{ matrix.part }}.mp4
+          retention-days: 1
+
+  join:
+    needs: chunk
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Join parts and add audio
+        run: bash scripts/join.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-video
+          path: out/sue-vs-doom-gchar-final.mp4

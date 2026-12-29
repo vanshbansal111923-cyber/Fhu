@@ -1,0 +1,181 @@
+{
+  "fps": 30,
+  "voDurationSeconds": 78.05,
+  "durationSeconds": 79.0,
+  "shots": {
+    "s01_hook_standoff": 0.0,
+    "s02_vault_frozen_heroes": 4.1,
+    "s03_invisible_airway_shield": 9.1,
+    "s04_doom_clawing_mask": 12.1,
+    "s05_sue_refuses_no_witches": 15.4,
+    "s06_doom_dead": 20.1,
+    "s07_min2_sue_no_celebrate": 21.2,
+    "s08_shatter_reed_franklin": 22.8,
+    "s09_free_strange_wanda_spidey": 26.8,
+    "s10_heroes_escape_portal": 30.1,
+    "s11_incursion_sky_overlook": 31.6,
+    "s12_earths_hurtling_space": 33.7,
+    "s13_min3_nobody_left": 37.3,
+    "s14_sentry_charles_link": 40.5,
+    "s15_charles_undisturbed": 45.3,
+    "s16_sentry_holds_earths": 49.0,
+    "s17_both_universes_survive": 54.7,
+    "s18_min4_steve_knows": 55.9,
+    "s19_world_heart_ruined_tva": 58.1,
+    "s20_loki_lifeless_throne": 63.2,
+    "s21_place_world_heart": 65.2,
+    "s22_loki_awakens_yggdrasil": 67.7
+  },
+  "subtitles": [
+    {
+      "start": 0.0,
+      "end": 2.0,
+      "text": "what if the witches"
+    },
+    {
+      "start": 2.0,
+      "end": 4.05,
+      "text": "never saved doctor doom?"
+    },
+    {
+      "start": 4.1,
+      "end": 6.6,
+      "text": "sue found reed and franklin"
+    },
+    {
+      "start": 6.6,
+      "end": 9.05,
+      "text": "frozen in doom's vault."
+    },
+    {
+      "start": 9.1,
+      "end": 12.05,
+      "text": "an invisible shield inside his airways."
+    },
+    {
+      "start": 12.1,
+      "end": 15.35,
+      "text": "doom clawed at his mask."
+    },
+    {
+      "start": 15.4,
+      "end": 16.5,
+      "text": "sue refused to let go."
+    },
+    {
+      "start": 16.5,
+      "end": 20.05,
+      "text": "without the witches, doom ran out of time."
+    },
+    {
+      "start": 20.1,
+      "end": 21.15,
+      "text": "doctor doom was dead."
+    },
+    {
+      "start": 21.2,
+      "end": 21.75,
+      "text": "minute two."
+    },
+    {
+      "start": 21.75,
+      "end": 22.75,
+      "text": "sue didn't celebrate."
+    },
+    {
+      "start": 22.8,
+      "end": 26.75,
+      "text": "she shattered the stasis chambers,"
+    },
+    {
+      "start": 26.75,
+      "end": 30.05,
+      "text": "freeing reed, franklin, strange, wanda."
+    },
+    {
+      "start": 30.1,
+      "end": 31.55,
+      "text": "one by one, everyone escaped."
+    },
+    {
+      "start": 31.6,
+      "end": 33.65,
+      "text": "killing doom didn't stop the incursion."
+    },
+    {
+      "start": 33.7,
+      "end": 37.25,
+      "text": "earth-616 and earth-828 were colliding."
+    },
+    {
+      "start": 37.3,
+      "end": 38.0,
+      "text": "minute three."
+    },
+    {
+      "start": 38.0,
+      "end": 40.45,
+      "text": "nobody was left to stop it."
+    },
+    {
+      "start": 40.5,
+      "end": 45.25,
+      "text": "sentry stepped up as charles linked his mind."
+    },
+    {
+      "start": 45.3,
+      "end": 48.95,
+      "text": "no witch came to interfere with charles."
+    },
+    {
+      "start": 49.0,
+      "end": 54.65,
+      "text": "sentry held both earths apart."
+    },
+    {
+      "start": 54.7,
+      "end": 55.85,
+      "text": "both universes survived."
+    },
+    {
+      "start": 55.9,
+      "end": 56.55,
+      "text": "minute four."
+    },
+    {
+      "start": 56.55,
+      "end": 58.05,
+      "text": "steve knew it wasn't over."
+    },
+    {
+      "start": 58.1,
+      "end": 63.15,
+      "text": "they took the world heart past the ruined tva."
+    },
+    {
+      "start": 63.2,
+      "end": 65.15,
+      "text": "loki sat lifeless on his throne."
+    },
+    {
+      "start": 65.2,
+      "end": 67.65,
+      "text": "they placed the world heart in his chest."
+    },
+    {
+      "start": 67.7,
+      "end": 71.75,
+      "text": "green light surged, loki's eyes snapped open."
+    },
+    {
+      "start": 71.8,
+      "end": 73.55,
+      "text": "the god of stories was alive."
+    },
+    {
+      "start": 73.6,
+      "end": 78.05,
+      "text": "a second chance to rebuild everything."
+    }
+  ]
+}
